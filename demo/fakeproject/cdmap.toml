@@ -1,0 +1,9 @@
+install_prefix = ["/opt/fakeapp"]
+manual_roots = ["tests/**", "tools/**"]
+systemd_dirs = ["deploy/systemd"]
+cron_files = ["deploy/cron/*"]
+
+[[scheduler]]
+file = "config/scheduler.toml"
+pattern = 'name\s*=\s*"([\w-]+)"'
+target = "jobs/{0}.py"

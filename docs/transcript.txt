@@ -1,0 +1,9 @@
+$ cdmap inventory fakeproject --out inventory.tsv
+24 files: live 15, manual 2, unclear 2, unused 4, skipped 1 -> inventory.tsv
+missing: jobs/rebuild_index.py (named by scheduler at config/scheduler.toml:6, but there is no such file)
+
+$ cdmap map fakeproject --out design-map.md
+design map draft: 4 problem(s) -> design-map.md
+
+$ cdmap refs fakeproject reports --new var/reports --out refs-reports.md
+7 mention(s) of reports/, 5 live reference(s) -> refs-reports.md

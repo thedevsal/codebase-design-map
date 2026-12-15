@@ -1,0 +1,7 @@
+[[jobs]]
+name = "cleanup"
+every = "1h"
+
+[[jobs]]
+name = "rebuild_index"
+every = "1d"

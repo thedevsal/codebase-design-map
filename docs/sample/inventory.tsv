@@ -1,0 +1,25 @@
+path	status	strength	why	imports	code_strings	configs	comments (not evidence)	shell	systemd	cron	scheduler	manual	web
+app/__init__.py	live		app/server.py <- [entry point: systemd deploy/systemd/fakeapp.service:6]	app/billing.py:1; app/legacy_billing.py:1; app/routes.py:3; app/server.py:5; app/server.py:6 (+5)									
+app/billing.py	live		app/server.py <- [entry point: systemd deploy/systemd/fakeapp.service:6]	app/routes.py:3; app/server.py:6; tests/test_billing.py:1			app/server.py:9						
+app/legacy_billing.py	unused	medium	no evidence on any channel; only comments mention it (app/server.py:9), which is not evidence				app/server.py:9						
+app/money.py	live		jobs/nightly_report.py <- [entry point: cron deploy/cron/fakeapp:3]	app/billing.py:1; jobs/nightly_report.py:3; tools/seed_data.py:1									
+app/plugins/__init__.py	live		app/server.py <- [entry point: systemd deploy/systemd/fakeapp.service:6]	app/server.py:5									
+app/plugins/export_csv.py	live		app/plugins/__init__.py <- app/server.py <- [entry point: systemd deploy/systemd/fakeapp.service:6]; loaded by a computed name in app/plugins/__init__.py and named in config	app/plugins/__init__.py:13 dynamic		config/plugins.toml:1 listed							
+app/plugins/export_pdf.py	unclear		a live file may load it by a computed name (app/plugins/__init__.py:13) but no config names it	app/plugins/__init__.py:13 dynamic									
+app/routes.py	live		app/server.py <- [entry point: systemd deploy/systemd/fakeapp.service:6]	app/server.py:7									web/static/app.js:1
+app/server.py	live		entry point: systemd deploy/systemd/fakeapp.service:6						deploy/systemd/fakeapp.service:6 root				
+app/textfmt.py	unclear		used only by files that are not live: app/legacy_billing.py (unused), tests/test_billing.py (manual)	app/legacy_billing.py:1; tests/test_billing.py:2									
+jobs/cleanup.py	live		entry point: scheduler config/scheduler.toml:2			config/scheduler.toml:2 listed					config/scheduler.toml:2 root		
+jobs/nightly_report.py	live		entry point: cron deploy/cron/fakeapp:3							deploy/cron/fakeapp:3 root			
+jobs/old_sync.py	unused	medium	no evidence on any channel; only comments mention it (jobs/cleanup.py:1), which is not evidence				jobs/cleanup.py:1						
+scripts/backup.sh	live		entry point: cron deploy/cron/fakeapp:4							deploy/cron/fakeapp:4 root			
+scripts/lib.sh	live		scripts/backup.sh <- [entry point: cron deploy/cron/fakeapp:4]					scripts/backup.sh:2					
+scripts/migrate_2023.sh	unused	strong	no evidence on any channel										
+tests/test_billing.py	manual		run by hand (manual_roots)									cdmap.toml manual	
+tools/seed_data.py	manual		run by hand (manual_roots)									cdmap.toml manual	
+web/static/app.js	live		web/templates/index.html <- app/server.py <- [entry point: systemd deploy/systemd/fakeapp.service:6]										web/templates/index.html:10
+web/static/old.js	unused	medium	no evidence on any channel; only comments mention it (web/templates/index.html:5), which is not evidence				web/templates/index.html:5						
+web/static/style.css	live		web/templates/index.html <- app/server.py <- [entry point: systemd deploy/systemd/fakeapp.service:6]										web/templates/index.html:4
+web/templates/index.html	live		app/server.py <- [entry point: systemd deploy/systemd/fakeapp.service:6]		app/server.py:11								
+web/templates/reports/summary.html	live		app/server.py <- [entry point: systemd deploy/systemd/fakeapp.service:6]		app/server.py:12								
+config/secrets.toml	skipped		secret-looking name: never opened										

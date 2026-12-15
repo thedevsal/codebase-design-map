@@ -1,0 +1,25 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+      - name: End-to-end demo (inventory, map, references on the bundled fake project)
+        run: bash demo/run_demo.sh "$RUNNER_TEMP/demo"
+      - name: The committed sample output matches what the demo produces
+        run: |
+          for f in inventory.tsv design-map.md refs-reports.md; do
+            diff -u "docs/sample/$f" "$RUNNER_TEMP/demo/$f"
+          done

@@ -1,0 +1,10 @@
+[Unit]
+Description=Fake app web server
+
+[Service]
+WorkingDirectory=/opt/fakeapp
+ExecStart=/opt/fakeapp/venv/bin/python /opt/fakeapp/app/server.py
+User=fakeapp
+
+[Install]
+WantedBy=multi-user.target

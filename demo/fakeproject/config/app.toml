@@ -1,0 +1,2 @@
+report_dir = "reports"
+port = 8080

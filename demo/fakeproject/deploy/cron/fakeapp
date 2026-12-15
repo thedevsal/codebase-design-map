@@ -1,0 +1,4 @@
+# m h dom mon dow user command
+SHELL=/bin/sh
+15 2 * * * fakeapp cd /opt/fakeapp && venv/bin/python jobs/nightly_report.py
+0 3 * * * root /opt/fakeapp/scripts/backup.sh

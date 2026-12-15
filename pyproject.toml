@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=78.1.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codebase-design-map"
+version = "0.1.0"
+description = "Reverse-engineer a codebase into a file inventory with evidence, a design-map draft and folder references"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=9.0.3", "ruff>=0.5"]
+
+[project.scripts]
+cdmap = "cdmap.cli:main"
+
+[tool.setuptools]
+packages = ["cdmap", "cdmap.channels"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
